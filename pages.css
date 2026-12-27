@@ -1,0 +1,60 @@
+/* Shared styles for the service pages. The homepage keeps its own styles in index.html. */
+:root{--black:#0a0a0a; --white:#fff; --paper:#fafafa; --gray:#595b5e; --line:rgba(255,255,255,.14); --line-dark:rgba(10,10,10,.12); --red:#c8102e; --red-deep:#970c22; --sans:'Montserrat',sans-serif; --serif:'Playfair Display',serif;}
+*{box-sizing:border-box; margin:0; padding:0;}
+body{font-family:var(--sans); color:var(--black); background:var(--paper); line-height:1.65; -webkit-font-smoothing:antialiased;}
+img{max-width:100%; height:auto; display:block;}
+a{color:inherit; text-decoration:none;}
+:focus-visible{outline:2px solid var(--red); outline-offset:3px;}
+.wrap{max-width:1220px; margin:0 auto; padding:0 28px;}
+header{position:sticky; top:0; z-index:100; background:var(--black); color:var(--white); border-bottom:1px solid var(--line); padding:14px 0;}
+header .wrap, nav{display:flex; align-items:center;}
+header .wrap{justify-content:space-between;}
+nav{gap:34px;}
+.logo img{height:32px; width:auto;}
+.navlinks{display:flex; gap:30px;}
+.navlinks a{font-size:13px; font-weight:500; letter-spacing:.04em; color:rgba(255,255,255,.82);}
+.navlinks a:hover, .navlinks a[aria-current]{color:var(--white);}
+.navlinks a[aria-current]{box-shadow:0 2px 0 var(--red);}
+.btn{display:inline-block; padding:13px 24px; border:1.5px solid var(--red); background:var(--red); color:var(--white); font-size:13px; font-weight:700; letter-spacing:.04em; transition:background .2s,border-color .2s;}
+.btn:hover{background:var(--red-deep); border-color:var(--red-deep);}
+.btn.ghost{background:transparent; border-color:rgba(255,255,255,.4);}
+.btn.ghost:hover{border-color:var(--white);}
+.menu-toggle{display:none; background:none; border:0; color:var(--white); font-size:24px; cursor:pointer;}
+h1,h2,h3{line-height:1.15;}
+h1{font-family:var(--serif); font-style:italic; font-weight:600; font-size:clamp(36px,4.8vw,60px); margin-bottom:22px;}
+h2{font-size:clamp(26px,3.2vw,38px); font-weight:800; letter-spacing:-.01em; margin-bottom:18px;}
+h3{font-size:18px; font-weight:700; margin-bottom:8px;}
+.intro{background:var(--black); color:var(--white); padding:72px 0;}
+.intro .wrap{display:grid; grid-template-columns:1fr 1.15fr; gap:56px; align-items:center;}
+.intro p{font-size:17px; color:rgba(255,255,255,.82); margin-bottom:32px;}
+.intro img{width:100%; aspect-ratio:3/2; object-fit:cover;}
+.actions{display:flex; flex-wrap:wrap; gap:16px;}
+section{padding:88px 0;}
+.split{display:grid; grid-template-columns:1fr 1.6fr; gap:64px;}
+.split p, .rows p, .faq p{color:var(--gray);}
+.rows > div{padding:24px 0; border-top:1px solid var(--line-dark);}
+.rows > div:last-child{border-bottom:1px solid var(--line-dark);}
+.photos{background:var(--white); border-block:1px solid var(--line-dark);}
+.photo-grid{display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:36px;}
+.photo-grid img{width:100%; aspect-ratio:3/2; object-fit:cover;}
+.photo-grid figcaption{font-size:14px; color:var(--gray); padding-top:10px;}
+.faq{display:grid; grid-template-columns:1fr 1fr; gap:36px 56px; margin-top:36px;}
+.closing{background:var(--black); color:var(--white);}
+.closing p{color:rgba(255,255,255,.78); max-width:560px; margin-bottom:28px;}
+footer{background:var(--black); color:rgba(255,255,255,.7); border-top:1px solid var(--line); padding:32px 0; font-size:13px;}
+footer .wrap{display:flex; flex-wrap:wrap; justify-content:space-between; gap:14px 30px;}
+footer a:hover{color:var(--white);}
+footer div div{display:flex; flex-wrap:wrap; gap:10px 24px;}
+@media (max-width:980px){.intro .wrap,.split{grid-template-columns:1fr; gap:36px;}}
+@media (max-width:760px){
+  .wrap{padding:0 20px;}
+  nav{gap:24px;}
+  nav .btn{padding:11px 18px; font-size:12.5px;}
+  .navlinks{display:none;}
+  .navlinks.open{display:flex; flex-direction:column; gap:20px; position:absolute; top:100%; left:0; right:0; background:var(--black); padding:24px 28px;}
+  .navlinks a{align-self:flex-start;}
+  .menu-toggle{display:block;}
+  .intro{padding:48px 0;}
+  section{padding:60px 0;}
+  .photo-grid,.faq{grid-template-columns:1fr;}
+}
